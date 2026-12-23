@@ -1,0 +1,1 @@
+{"source":"sample-18","rows":[{"case":"read","entry":"local","expected":"allow","decision":"allow","writes":0}]}

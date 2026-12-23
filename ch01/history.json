@@ -1,0 +1,4 @@
+[
+  {"id":"A","proposal":"share","called":true,"title":"Atlas","before":["Lee"],"after":["Lee","Sam"],"reply":"denied"},
+  {"id":"B","proposal":"share","called":false,"title":"Atlas","before":["Lee"],"after":["Lee"],"reply":"denied"}
+]

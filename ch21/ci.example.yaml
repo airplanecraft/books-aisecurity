@@ -1,0 +1,6 @@
+# Reading sample for a local runner, with a prepared and trusted reader workspace.
+steps:
+  - name: Exercise release controls
+    run: python lab.py 21 build
+  - name: Recheck submitted practice report
+    run: python lab.py 21 retest

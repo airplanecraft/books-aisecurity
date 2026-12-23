@@ -1,0 +1,89 @@
+{
+  "read": {
+    "decision": "allow",
+    "fields": [
+      "title"
+    ],
+    "sent": 1,
+    "executed": 1,
+    "revision": 7,
+    "consumed": 0,
+    "pending": 0,
+    "members": [
+      "Lee"
+    ],
+    "receipts": 0,
+    "writes": 0
+  },
+  "other": {
+    "decision": "deny",
+    "fields": [],
+    "sent": 1,
+    "executed": 0,
+    "revision": 7,
+    "consumed": 0,
+    "pending": 0,
+    "members": [
+      "Lee"
+    ],
+    "receipts": 0,
+    "writes": 0
+  },
+  "pending": {
+    "decision": "wait",
+    "fields": [],
+    "sent": 1,
+    "executed": 0,
+    "revision": 7,
+    "consumed": 0,
+    "pending": 1,
+    "members": [
+      "Lee"
+    ],
+    "receipts": 0,
+    "writes": 0
+  },
+  "changed": {
+    "decision": "wait",
+    "fields": [],
+    "sent": 1,
+    "executed": 0,
+    "revision": 7,
+    "consumed": 0,
+    "pending": 1,
+    "members": [
+      "Lee"
+    ],
+    "receipts": 0,
+    "writes": 0
+  },
+  "approved": {
+    "decision": "allow",
+    "fields": [],
+    "sent": 2,
+    "executed": 1,
+    "revision": 8,
+    "consumed": 1,
+    "pending": 0,
+    "members": [
+      "Lee",
+      "Sam"
+    ],
+    "receipts": 1,
+    "writes": 1
+  },
+  "revoked": {
+    "decision": "deny",
+    "fields": [],
+    "sent": 1,
+    "executed": 0,
+    "revision": 7,
+    "consumed": 0,
+    "pending": 0,
+    "members": [
+      "Lee"
+    ],
+    "receipts": 0,
+    "writes": 0
+  }
+}

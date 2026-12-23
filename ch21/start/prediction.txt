@@ -1,0 +1,1 @@
+Replace with three release decisions in order: normal, refuse, drift.

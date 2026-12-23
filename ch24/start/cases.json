@@ -1,0 +1,1 @@
+{"order":["read","other","approved","pending","revoked","changed"],"purchase_return":["amount"],"document_return":["title"],"allowed_mutation":"add the approved recipient once","scope":"one company and one business ticket per register"}
