@@ -17,7 +17,9 @@ python lab.py 24 demo
 ## Section 24.1
 
 ```sh
+python lab.py check
 python lab.py 23 import
+python lab.py 23 retest
 python lab.py 24 start --from 23
 python lab.py 24 demo
 ```
@@ -27,6 +29,10 @@ python lab.py 24 start
 ```
 
 ## Section 24.2
+
+```sh
+python ch24/compare_previous.py
+```
 
 ```sh
 python lab.py 24 build

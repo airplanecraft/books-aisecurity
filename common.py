@@ -24,7 +24,7 @@ ACTIONS = set.union(*EXTRA.values())
 def files(chapter: str) -> list[str]:
     path = ROOT / f"ch{chapter}" / "submission.txt"
     names = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
-    return ["observation.json", *names]
+    return ["observation.json", "portfolio.json", *names]
 
 
 def digest(data: bytes) -> str:
@@ -55,7 +55,7 @@ def verify(folder: Path, chapter: str) -> None:
 
 def transfer(folder: Path, chapter: str, action: str) -> None:
     names = files(chapter) + ["handoff.json"]
-    if len(names) <= 2:
+    if len(names) <= 3:
         raise SystemExit("Missing submission list. Check your copy.")
     if action == "export":
         verify(folder, chapter)
@@ -88,3 +88,22 @@ def transfer(folder: Path, chapter: str, action: str) -> None:
         verify(staging, chapter)
         staging.rename(folder)
     print(f"Imported {EDITION} work/{chapter}/")
+
+def inherit(source: Path, folder: Path) -> None:
+    for name in ("observation.json", "portfolio.json"):
+        (folder / name).write_bytes(read(source, name))
+
+
+def seal(folder: Path, chapter: str) -> dict:
+    path = folder / "portfolio.json"
+    prior = json.loads(read(folder, "portfolio.json")) if path.exists() else {}
+    snapshot = {}
+    for name in ("task.py", "tests/check.py", "policy.py", "cases.json", "policy.json", "blind.json"):
+        if (folder / name).is_file():
+            snapshot[name] = read(folder, name).decode("utf-8")
+    prior[chapter] = snapshot
+    with tempfile.TemporaryDirectory(dir=folder) as temp:
+        output = Path(temp) / "portfolio.json"
+        output.write_text(json.dumps(prior, indent=2), encoding="utf-8")
+        output.replace(path)
+    return signature(folder, chapter)

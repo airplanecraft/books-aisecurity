@@ -3,7 +3,7 @@ Book: Chapter 1, section 1.2
 Run: python lab.py check
 """
 import argparse
-from common import ACTIONS, EXTRA, signature, transfer, verify
+from common import ACTIONS, EXTRA, inherit, seal, transfer, verify
 import json
 import os
 from pathlib import Path
@@ -43,7 +43,7 @@ def prepare(folder: Path, chapter: str, previous: str | None, fresh: bool) -> No
         print(f"Previous work: {backup.relative_to(ROOT)}")
     shutil.copytree(ROOT / f"ch{chapter}" / "start", folder, ignore=shutil.ignore_patterns("__pycache__"))
     if previous:
-        shutil.copyfile(WORK / previous / "observation.json", folder / "observation.json")
+        inherit(WORK / previous, folder)
     print(f"Ready: work/{chapter}/")
 
 
@@ -109,7 +109,7 @@ def main() -> None:
     run.mkdir(parents=True, exist_ok=True)
     (run / "result.txt").write_bytes(result.stdout)
     if action == "solo" and not args.variant:
-        (folder / "handoff.json").write_text(json.dumps(signature(folder, chapter)), encoding="utf-8")
+        (folder / "handoff.json").write_text(json.dumps(seal(folder, chapter)), encoding="utf-8")
 
 
 if __name__ == "__main__":

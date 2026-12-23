@@ -94,3 +94,14 @@ Each chapter folder has a commands.md file, for example
 you want to copy. Read the steps between commands in the book. Some blocks
 are alternatives, some need a prediction or a change to a working file,
 and some deliberately exercise a failure. Do not run an index as a script.
+
+## What travels with your submission
+
+A successful solo saves a snapshot of the exercise modules, tests and
+selected fictional case definitions in work/NN/portfolio.json. A start
+with --from copies that file and the observation. A standalone start
+begins a new history. Look at the saved sources before exporting.
+Keep secrets and real data out of exercise files. The ZIP includes
+the portfolio but leaves databases, sessions and receipts on the sender.
+Import restores text only. The optional chapter 24 comparison executes
+your own saved chapter 21 functions. Use only your own trusted copies.
